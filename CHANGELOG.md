@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.9.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.9.0a4...0.9.1a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#121](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.0a4](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.9.0a4) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.9.0a3...0.9.0a4)
@@ -460,10 +468,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.2.4...0.2.4a1)
 
-**Merged pull requests:**
-
-- fix: alias overwrite ... [\#18](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/18) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.2.4](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.2.4) (2024-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.2.3...0.2.4)
@@ -475,10 +479,6 @@
 ## [V0.2.3](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/V0.2.3) (2024-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.2.2a4...V0.2.3)
-
-**Merged pull requests:**
-
-- fix: register script aliases in all langs, not only in main one [\#17](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/17) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.2.2a4](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.2.2a4) (2024-11-17)
 

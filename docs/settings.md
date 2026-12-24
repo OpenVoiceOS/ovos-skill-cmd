@@ -23,7 +23,7 @@ This page lists the settings of the skill and tells you how it runs a command.
 
 ## The settings file
 
-The default path is `~/.config/mycroft/skills/ovos-skill-cmd.openvoiceos/settings.json`. `XDG_CONFIG_HOME` and the `base_folder` value of `ovos.conf` change the first part of this path.
+The default path is `~/.config/mycroft/skills/ovos-skill-cmd.openvoiceos/settings.json`. The environment variable `XDG_CONFIG_HOME` replaces `~/.config`. The environment variable `OVOS_CONFIG_BASE_FOLDER` replaces `mycroft`.
 
 The skill reads `alias` and `user` when it loads. Restart OpenVoiceOS after you change one of them. It reads `shell` each time that it runs a command.
 

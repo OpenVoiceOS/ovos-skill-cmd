@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1a2](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.9.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.9.1a1...0.9.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#124](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.1a1](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.9.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.9.0a4...0.9.1a1)
@@ -448,10 +456,6 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.2.5...0.2.6a1)
 
-**Merged pull requests:**
-
-- fix:allow workshop 3.0.0 [\#20](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/20) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [0.2.5](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.2.5) (2024-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/V0.2.5...0.2.5)
@@ -459,10 +463,6 @@
 ## [V0.2.5](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/V0.2.5) (2024-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-cmd/compare/0.2.4a1...V0.2.5)
-
-**Merged pull requests:**
-
-- Release 0.2.4a1 [\#19](https://github.com/OpenVoiceOS/ovos-skill-cmd/pull/19) ([github-actions[bot]](https://github.com/apps/github-actions))
 
 ## [0.2.4a1](https://github.com/OpenVoiceOS/ovos-skill-cmd/tree/0.2.4a1) (2024-11-17)
 

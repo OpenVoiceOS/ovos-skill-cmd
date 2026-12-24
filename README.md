@@ -1,109 +1,78 @@
 # OVOS Cmd Skill
+<!-- agent-hint
+covers: what the Cmd skill does, install, what to say, settings
+source: ovos_skill_cmd/__init__.py, ovos_skill_cmd/locale/, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This OVOS skill runs shell scripts and other commands. The commands run without asking for confirmation.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill runs shell scripts and other commands by voice. You give each command a spoken name, called an alias. The skill runs the command immediately and asks for no confirmation.
 
 ## Install
 
 ```bash
-pip install ovos-skill-cmd
+uv pip install --prerelease=allow ovos-skill-cmd
 ```
 
-## Usage
+The `--prerelease=allow` flag is necessary because the stable release on PyPI does not contain all that these pages describe. Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
 
-Trigger a command with a spoken phrase:
+The skill uses the Unix module `pwd`, so it does not load on Windows. It needs no API key.
 
-- "Hey Mycroft, launch command echo TEST"
-- "Hey Mycroft, run script generate report"
+## Quickstart
 
-## Configuration
-
-Configure the skill in `settings.json`. Map a spoken phrase to a script or command under `alias`. For example:
+The skill runs only the commands that you list. Put them in the `settings.json` file of the skill. The default path is `~/.config/mycroft/skills/ovos-skill-cmd.openvoiceos/settings.json`.
 
 ```json
 {
   "alias": {
-    "generate report": "/home/forslund/scripts/generate_report.sh"
+    "backup": "/home/ovos/scripts/backup.sh",
+    "generate report": "/home/ovos/scripts/generate_report.sh"
   }
 }
 ```
 
-With this setting, the phrase "run script generate report" makes the skill execute `/home/forslund/scripts/generate_report.sh`.
+Restart OpenVoiceOS, then say "run script backup".
 
-### user
+## What to say
 
-Set `user` to run commands under a specific user's privileges:
+The answers in this table use the two aliases of the quickstart.
 
-```json
-{
-  "user": "ovos"
-}
-```
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "run script backup" | Runs `backup.sh` | "running backup script" or "running backup command" |
+| "launch command generate report" | Runs `generate_report.sh` | "running generate report command" or "running generate report script" |
+| "execute script backup" | Runs `backup.sh` | "running backup script" or "running backup command" |
+| "run script coffee" | Runs nothing: `coffee` is not an alias | "I don't know a script called coffee" |
+| "list my scripts" | Says the alias names | "backup and generate report" |
+| "what commands do you know" | Says the alias names | "backup and generate report" |
 
-### shell
+With no alias in the settings, the list question has two possible answers. They are "I don't have any scripts configured" or "No commands are set up yet".
 
-Set `shell` to control whether commands run through a shell. It defaults to `true`:
+The skill also has other languages. Examples are "executa o script backup" (pt-PT), "lance le script backup" (fr-FR) and "starte das skript backup" (de-DE). See [voice commands](docs/voice-commands.md).
 
-```json
-{
-  "shell": false
-}
-```
+## Settings
 
-### Full example
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `alias` | `{}` | Maps each spoken name to a command. |
+| `shell` | `true` | Runs the command through a shell. |
+| `user` | not set | Leave it unset. See [settings](docs/settings.md#user). |
 
-```json
-{
-  "user": "ovos",
-  "alias": {
-    "generate report": "/home/forslund/scripts/generate_report.sh",
-    "update system": "sudo apt update && sudo apt upgrade -y",
-    "reboot device": "sudo reboot"
-  },
-  "shell": true
-}
-```
+Anyone who can talk to the assistant can start each command that you list. Read [settings](docs/settings.md) before you add a command that deletes data or changes the system.
 
-## Security notes
+## Documentation
 
-- Running commands through a shell allows complex operations but can expose security risks. If your commands do not need shell features, set `shell` to `false`.
-- A command can run under a specific user through the `user` field. Make sure that user has the permissions the command needs.
-- Do not configure dangerous commands, such as `rm -rf`, without additional safeguards.
+| Page | What you get there |
+| :--- | :--- |
+| [Voice commands](docs/voice-commands.md) | The intents, the answers and the supported languages. |
+| [Settings](docs/settings.md) | Each settings key, the settings file and how a command runs. |
+| [Containers](docs/containers.md) | How to start a command on the host from a container. |
+| [OVOS technical manual: utilities skills](https://openvoiceos.github.io/beta-technical-manual/skill-examples-utilities/) | This skill among the other system skills of OpenVoiceOS. |
 
-## Docker containers
+## Credits
 
-Commands run only inside the Docker container. If a command also needs an effect outside the container, use an additional mechanism, such as a named pipe.
-
-This example steers Kodi, which runs outside the container, from `ovos-skill-cmd`:
-
-```json
-{
-    "alias": {
-        "kodi restart": "echo \"systemctl restart kodi\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi mute": "echo \"kodi-send --action=\\\"Mute\\\"\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi unmute": "echo \"kodi-send --action=\\\"Mute\\\"\"  > /home/ovos/.config/mycroft/joespipe",
-        "kodi louder": "echo \"kodi-send --action=\\\"VolumeUp\\\"\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi lower": "echo \"kodi-send --action=\\\"VolumeDown\\\"\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi pause": "echo \"kodi-send --action=\\\"PlayerControl(Play)\\\"\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi resume": "echo \"kodi-send --action=\\\"PlayerControl(Play)\\\"\" > /home/ovos/.config/mycroft/joespipe",
-        "kodi stop": "echo \"kodi-send --action=\\\"PlayerControl(Stop)\\\"\" > /home/ovos/.config/mycroft/joespipe"
-    },
-    "shell": true,
-    "__mycroft_skill_firstrun": false
-}
-```
-
-`/home/ovos/.config/mycroft/joespipe` is a named pipe in the shared volume of the OVOS config folder. Outside the container, a small script watches the pipe for commands:
-
-```bash
-#!/bin/bash
-while true; do eval "$(cat /storage/ovos/config/joespipe)"; done
-```
-
-Read more about this named-pipe approach on [Stack Overflow](https://stackoverflow.com/questions/32163955/how-to-run-shell-script-on-host-from-docker-container).
-
-## Related projects
-
-- [OpenVoiceOS/OpenVoiceOS](https://github.com/OpenVoiceOS/OpenVoiceOS) — the OVOS platform this skill runs on.
+Åke Forslund wrote the skill. OpenVoiceOS maintains it.
 
 ## License
 

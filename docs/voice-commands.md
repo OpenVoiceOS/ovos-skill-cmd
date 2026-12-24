@@ -42,7 +42,7 @@ The skill adds your alias names to the `script` entity when it loads. It does th
 
 No setting turns off the `running` answer ([issue 38](https://github.com/OpenVoiceOS/ovos-skill-cmd/issues/38)).
 
-The list answer is not from a dialog file. With two or more aliases, the skill puts the English word "and" before the last name in every language.
+The list answer is not from a dialog file. With two or more aliases, the skill puts the English word "and" before the last name in every language ([issue #123](https://github.com/OpenVoiceOS/ovos-skill-cmd/issues/123)).
 
 ## Languages
 
